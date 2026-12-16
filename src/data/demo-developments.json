@@ -1,0 +1,45 @@
+{
+  "records": [
+    {
+      "id": "sample-a",
+      "coordinates": { "lat": 44.6535, "lng": -63.5935 },
+      "location": "Sample point A (arbitrary placement, not a real site)",
+      "reportedStatus": "Sample status: application under review",
+      "classification": "proposal",
+      "name": "Sample Site A: Lantern Row (fictional)",
+      "address": "100 Example Street (fictional address)",
+      "description": "Fictional six-storey residential building used to test the full details panel."
+    },
+    {
+      "id": "sample-b",
+      "coordinates": { "lat": 44.6478, "lng": -63.5872 },
+      "location": "Sample point B (arbitrary placement, not a real site)",
+      "reportedStatus": "Sample status: building permit issued",
+      "classification": "active",
+      "name": "Sample Site B: Tidewater Court (fictional)",
+      "description": "Fictional mid-rise used to test an active development with no street address."
+    },
+    {
+      "id": "sample-c",
+      "coordinates": { "lat": 44.6562, "lng": -63.5821 },
+      "location": "Sample point C (arbitrary placement, not a real site)",
+      "reportedStatus": "Sample status: public hearing scheduled",
+      "classification": "proposal"
+    },
+    {
+      "id": "sample-d",
+      "coordinates": { "lat": 44.6441, "lng": -63.579 },
+      "location": "Sample point D (arbitrary placement, not a real site)",
+      "reportedStatus": "Sample status: under construction",
+      "classification": "active",
+      "address": "200 Placeholder Avenue (fictional address)"
+    },
+    {
+      "id": "sample-e",
+      "coordinates": { "lat": 44.6509, "lng": -63.6005 },
+      "location": "Sample point E (arbitrary placement, not a real site)",
+      "reportedStatus": "Sample status: approved by Council",
+      "name": "Sample Site E: Quarry Lane Homes (fictional)"
+    }
+  ]
+}

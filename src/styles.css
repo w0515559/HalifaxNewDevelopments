@@ -154,3 +154,113 @@
     color: var(--color-foreground);
   }
 }
+
+/* ---- Halifax Development Map design tokens ---- */
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-demo: var(--demo);
+  --color-demo-foreground: var(--demo-foreground);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-notice-border: var(--notice-border);
+  --color-stage-proposal: var(--stage-proposal);
+  --color-stage-active: var(--stage-active);
+}
+
+:root {
+  --background: oklch(0.985 0.006 95);
+  --foreground: oklch(0.22 0.035 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.035 255);
+  --primary: oklch(0.32 0.075 255);
+  --primary-foreground: oklch(0.985 0.005 95);
+  --muted: oklch(0.95 0.008 95);
+  --muted-foreground: oklch(0.43 0.025 255);
+  --accent: oklch(0.935 0.025 235);
+  --accent-foreground: oklch(0.22 0.035 255);
+  --border: oklch(0.86 0.012 95);
+  --ring: oklch(0.55 0.2 262);
+  --demo: oklch(0.86 0.15 88);
+  --demo-foreground: oklch(0.24 0.05 70);
+  --notice: oklch(0.965 0.035 88);
+  --notice-foreground: oklch(0.3 0.06 60);
+  --notice-border: oklch(0.72 0.12 75);
+  --stage-proposal: oklch(0.93 0.1 90);
+  --stage-active: oklch(0.4 0.08 185);
+  --marker-ink: oklch(0.22 0.035 255);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Stage symbols, shared by map markers, the site list and the key.
+   Shape and letter differ per stage so colour is never the only cue. */
+.hdm-marker {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font: 700 13px/1 var(--font-mono);
+  color: var(--marker-ink);
+  background: var(--card);
+  border: 2px solid var(--marker-ink);
+  box-shadow: 0 1px 4px oklch(0.2 0.03 255 / 0.35);
+  transition: scale 120ms ease;
+}
+.hdm-marker--small {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.hdm-marker--active {
+  border-radius: 9999px;
+  background: var(--stage-active);
+  color: var(--card);
+}
+.hdm-marker--proposal {
+  rotate: 45deg;
+  scale: 0.86;
+  border-style: dashed;
+  background: var(--stage-proposal);
+}
+.hdm-marker--proposal > span {
+  rotate: -45deg;
+}
+.hdm-marker--unclassified {
+  border-radius: 4px;
+}
+.hdm-marker-wrap {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.hdm-marker-wrap[aria-pressed="true"] {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+  background: var(--card);
+}
+.hdm-marker-wrap:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+.demo-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    oklch(0.24 0.05 70 / 0.08) 10px 20px
+  );
+}
